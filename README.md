@@ -183,13 +183,30 @@ Expected behavior:
 
 ## Heuristic Algorithm Experiments
 
-Large input sizes:
-- significantly more scalable.
+Heuristic Algorithm — FPTAS (Trimming-based Approximation)
+We use a Fully Polynomial-Time Approximation Scheme (FPTAS) based on DP with trimming.
+How it works:
 
-Expected behavior:
-- near-linear or polynomial runtime growth.
+Maintain a list of all reachable subset sums (like DP).
+After each step, trim the list by removing values that are too close to each other (within factor ε), keeping only representative values.
+Return the largest reachable sum ≤ T.
 
----
+Approximation guarantee:
+
+If the optimal achievable sum is OPT, FPTAS finds a sum of at least (1 − ε) · OPT.
+
+Properties:
+
+Time complexity: O(n² / ε)  — genuinely polynomial for fixed ε
+Approximation ratio: (1 − ε) — provable bound (Vazirani, Ch. 8)
+Default: ε = 0.1  (configurable)
+Scales to very large inputs
+
+
+Why not Greedy? Greedy descending fails on many valid instances
+(e.g., S = [10, 7, 6], T = 13 → Greedy misses 7 + 6 = 13).
+It has no provable approximation ratio for Subset Sum, making theoretical
+analysis impossible. FPTAS avoids both problems.
 
 # Statistical Analysis
 
