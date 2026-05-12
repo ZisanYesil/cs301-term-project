@@ -132,32 +132,28 @@ The FPTAS guarantees: `quality_ratio ≥ (1 − ε) = 0.9` for `ε = 0.1` (Theor
 
 ---
 
-## Team Responsibilities
+## Team Task Distribution
 
-### Member A — Theory & Report Lead
+**Rasul Barak (@rasulbarak) - Theory & Report**
+* **Section 1:** Problem Description
+* **Section 2.2.2:** Heuristic Algorithm (Proof Only)
+* **Section 3:** Algorithm Analysis (Time/Space Complexity & Correctness)
+* **Section 9:** Discussion (Collaborative drafting)
+* **Submission:** Final compilation of PDF, source codes, presentation, and ZIP packaging.
 
-- Section 1: Problem Description (overview, decision/optimization form, examples, applications)
-- Section 1.6: NP-Completeness theorem + proof (via reduction from Partition problem; cite Garey & Johnson 1979)
-- Section 3: Correctness proofs for both algorithms
-- Section 8: Discussion
-- References (`references.bib`)
-- Overleaf / LaTeX organization and final formatting
+**Sena Kahya (@senakahya) - Exact Algorithm & QA**
+* **Code:** `brute_force.py`, `generator.py`, `tests.py`
+* **Section 2.1:** Brute Force Algorithm Design
+* **Section 4:** Sample Generation 
+* **Section 5.1:** Brute Force Algorithm Implementations
+* **Section 8:** Experimental Analysis of Correctness (Functional Testing)
 
-### Member B — Exact Algorithm Engineer
-
-- `brute_force.py` — iterative list merging (`EXACT-SUBSET-SUM`, CLRS Ch. 35)
-- `tests.py` — functional testing (see Testing section)
-- Section 2.1 & 3.1 in report (pseudocode, correctness, complexity)
-- Section 5.1: initial testing report
-- Exact algorithm runtime experiments (Section 6)
-
-### Member C — Heuristic & Experimental Analysis Lead
-
-- `heuristic.py` — FPTAS with trimming
-- `generator.py` — parametric random instance generator
-- `experiments.py` — runtime measurement infrastructure
-- `analysis.py` — statistical analysis and plotting
-- Sections 2.2, 3.2, 4, 5.2, 6 (heuristic), 7, 8 in report
+**Zişan Yeşil (@ZisanYesil) - Heuristic & Data Science**
+* **Code:** `heuristic.py`, `experiments.py`, `analysis.py`
+* **Section 2.2:** Heuristic Algorithm Design (Excluding Proof)
+* **Section 5.2:** Heuristic Algorithm Implementations
+* **Section 6:** Experimental Analysis of Performance (Statistical Testing)
+* **Section 7:** Experimental Analysis of Quality
 
 ---
 
