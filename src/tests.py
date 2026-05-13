@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from brute_force import exact_subset_sum, has_exact_subset, merge_lists, reachable_sum_lists
 from generator import generate, generate_instance
+from heuristic import approximate_sum_lists, approx_subset_sum, quality_ratio, trim
 
 
 def exhaustive_optimum(numbers: list[int], target: int) -> int:
@@ -98,6 +99,50 @@ class TestGenerator(unittest.TestCase):
             result = exact_subset_sum(numbers, target)
             self.assertLessEqual(result, target)
             self.assertEqual(result, exhaustive_optimum(numbers, target))
+
+
+class TestApproxSubsetSum(unittest.TestCase):
+    def test_trim_clrs_example(self) -> None:
+        values = [10, 11, 12, 15, 20, 21, 22, 23, 24, 29]
+        self.assertEqual(trim(values, 0.1), [10, 12, 15, 20, 23, 29])
+
+    def test_approx_clrs_example(self) -> None:
+        numbers = [104, 102, 201, 101]
+        self.assertEqual(approx_subset_sum(numbers, 308, epsilon=0.40), 302)
+
+    def test_approx_empty_input(self) -> None:
+        self.assertEqual(approx_subset_sum([], 0), 0)
+
+    def test_approx_is_feasible(self) -> None:
+        numbers = [10, 7, 6]
+        target = 13
+        result = approx_subset_sum(numbers, target, epsilon=0.1)
+        self.assertLessEqual(result, target)
+        self.assertIn(result, reachable_sum_lists(numbers, target)[-1])
+
+    def test_approx_white_box_lists_are_sorted_unique_and_pruned(self) -> None:
+        target = 308
+        lists = approximate_sum_lists([104, 102, 201, 101], target, epsilon=0.40)
+        for current in lists:
+            self.assertEqual(current, sorted(set(current)))
+            self.assertTrue(all(value <= target for value in current))
+        self.assertEqual(lists[-1], [0, 101, 201, 302])
+
+    def test_quality_ratio_matches_exact_on_simple_case(self) -> None:
+        numbers = [3, 7, 12, 19]
+        target = 22
+        optimum = exact_subset_sum(numbers, target)
+        approximate = approx_subset_sum(numbers, target, epsilon=0.1)
+        self.assertEqual(quality_ratio(approximate, optimum), 1.0)
+
+    def test_heuristic_ratio_on_random_instances(self) -> None:
+        epsilon = 0.1
+        for seed in range(50):
+            numbers, target = generate(14, max_val=60, seed=700 + seed)
+            optimum = exact_subset_sum(numbers, target)
+            approximate = approx_subset_sum(numbers, target, epsilon=epsilon)
+            self.assertLessEqual(approximate, target)
+            self.assertGreaterEqual(quality_ratio(approximate, optimum), 1 - epsilon)
 
 
 if __name__ == "__main__":

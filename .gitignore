@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+
+# Local virtual environments
+.venv/
+venv/
+
+# Generated legacy placeholders
+data/experiment_results.csv
+plots/runtime_plot.png
+plots/log_plot.png
+plots/quality_plot.png
