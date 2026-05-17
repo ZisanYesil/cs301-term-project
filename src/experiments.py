@@ -24,12 +24,12 @@ QUALITY_RESULTS_CSV = DATA_DIR / "quality_results.csv"
 def run_brute_force_experiments(
     sizes: list[int] | None = None,
     repetitions: int = 30,
-    max_val: int = 100,
+    max_val: int = 1_000_000,
     output_path: Path = BRUTE_FORCE_CSV,
 ) -> Path:
     """Measure exact algorithm runtime and save the results as CSV."""
     if sizes is None:
-        sizes = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 100, 200, 300]
+        sizes = list(range(5, 101, 5))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
 

@@ -1,9 +1,19 @@
-"""Random input generator for Subset Sum experiments."""
+"""Random input generator for Subset Sum experiments.
+
+Weights sampled from a very small range (e.g. ``max_val=100``) make many subset
+sums collide after merging duplicates. The iterative exact algorithm's work is
+roughly proportional to the size of each reachable-sum list, so those instances
+often look "easy" even for large ``n``. Larger ``max_val`` (on the order of
+10^5–10^6 or more) spreads sums apart and better reflects worst-case-style
+growth when benchmarking.
+"""
 
 from __future__ import annotations
 
 import random
 from dataclasses import dataclass
+
+_DEFAULT_MAX_VAL = 1_000_000
 
 
 @dataclass(frozen=True)
@@ -17,7 +27,7 @@ class SubsetSumInstance:
 
 def generate(
     n: int,
-    max_val: int = 100,
+    max_val: int = _DEFAULT_MAX_VAL,
     seed: int | None = None,
     guaranteed_solution: bool = True,
 ) -> tuple[list[int], int]:
@@ -28,7 +38,7 @@ def generate(
 
 def generate_instance(
     n: int,
-    max_val: int = 100,
+    max_val: int = _DEFAULT_MAX_VAL,
     seed: int | None = None,
     guaranteed_solution: bool = True,
 ) -> SubsetSumInstance:

@@ -76,6 +76,22 @@ class TestExactSubsetSum(unittest.TestCase):
             with self.subTest(numbers=numbers, target=target):
                 self.assertEqual(exact_subset_sum(numbers, target), exhaustive_optimum(numbers, target))
 
+    def test_identical_small_weights_collapse_distinct_sums(self) -> None:
+        """Repeated small weights: duplicate merges keep |L| at most target + 1."""
+        numbers = [1] * 30
+        target = 15
+        final = reachable_sum_lists(numbers, target)[-1]
+        self.assertEqual(len(final), target + 1)
+        self.assertEqual(final[-1], target)
+
+    def test_superincreasing_sequence_maximizes_distinct_subset_sums(self) -> None:
+        """Powers of two: all subset sums distinct until capped by target pruning."""
+        numbers = [2**i for i in range(10)]
+        target = sum(numbers)
+        lists = reachable_sum_lists(numbers, target)
+        for i in range(1, len(lists)):
+            self.assertEqual(len(lists[i]), 2**i)
+
 
 class TestGenerator(unittest.TestCase):
     def test_guaranteed_random(self) -> None:

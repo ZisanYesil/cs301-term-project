@@ -381,7 +381,7 @@ def plot_brute_force_runtime(
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     plt.style.use("seaborn-v0_8-whitegrid")
-    fig, ax = plt.subplots(figsize=(8.5, 5.2))
+    fig, ax = plt.subplots(figsize=(10.0, 5.2))
 
     ax.fill_between(
         sizes,
@@ -405,7 +405,9 @@ def plot_brute_force_runtime(
     ax.set_ylabel("Runtime (seconds)", fontsize=11)
     ax.set_title("Exact Subset Sum Runtime", fontsize=14, pad=12)
     ax.set_xticks(sizes)
-    ax.tick_params(axis="both", labelsize=10)
+    ax.tick_params(axis="both", labelsize=9)
+    if len(sizes) > 8:
+        plt.setp(ax.get_xticklabels(), rotation=45, ha="right")
     ax.grid(True, axis="y", alpha=0.28)
     ax.grid(True, axis="x", alpha=0.12)
     ax.spines["top"].set_visible(False)

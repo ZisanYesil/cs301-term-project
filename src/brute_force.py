@@ -48,7 +48,11 @@ def merge_lists(left: list[int], right: list[int]) -> list[int]:
 
 
 def reachable_sum_lists(numbers: list[int] | tuple[int, ...], target: int) -> list[list[int]]:
-    """Build the reachable-sum lists L_0, L_1, ..., L_n."""
+    """Build the reachable-sum lists L_0, L_1, ..., L_n.
+
+    Running time scales with the lengths of these lists (merge + prune by
+    ``target``), not with ``n`` alone; many duplicate sums shrink |L_i|.
+    """
     _validate_input(numbers, target)
 
     lists = [[0]]
