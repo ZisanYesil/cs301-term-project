@@ -29,7 +29,7 @@ def run_brute_force_experiments(
 ) -> Path:
     """Measure exact algorithm runtime and save the results as CSV."""
     if sizes is None:
-        sizes = [5, 10, 15, 20, 25]
+        sizes = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 100, 200, 300]
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
