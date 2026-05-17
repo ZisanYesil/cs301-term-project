@@ -29,7 +29,7 @@ def run_brute_force_experiments(
 ) -> Path:
     """Measure exact algorithm runtime and save the results as CSV."""
     if sizes is None:
-        sizes = list(range(5, 101, 5))
+        sizes = [5, 10, 15, 20, 25]
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -168,16 +168,21 @@ def run_heuristic_performance_experiments(
     sizes: list[int] | None = None,
     repetitions: int = 30,
     epsilon: float = 0.1,
-    max_val: int = 100,
+    max_val: int = 1_000_000,
     output_path: Path = HEURISTIC_PERFORMANCE_CSV,
 ) -> Path:
     """Measure heuristic runtime for Section 6 performance testing.
 
-    Each input size is measured repeatedly so that analysis.py can compute the
-    90% confidence interval [a - b, a + b] and the narrowness value b / a.
+    Uses ``max_val = 1_000_000`` (same scale as brute-force benchmarks).
+
+    Each ``n`` is repeated ``repetitions`` times for 90% confidence intervals
+    and ``b/a`` narrowness in analysis.py.
+
+    Default ``sizes``: ``0`` through ``200`` in steps of ``20`` (``n = 0`` is the
+    empty instance from the generator).
     """
     if sizes is None:
-        sizes = [25, 50, 100, 250, 500, 1000]
+        sizes = list(range(0, 201, 20))
     if repetitions < 2:
         raise ValueError("repetitions must be at least 2 for confidence intervals")
 
@@ -307,14 +312,11 @@ def run_quality_experiments(
 
 
 if __name__ == "__main__":
-    brute_force_path = run_brute_force_experiments()
-    heuristic_path = run_heuristic_initial_tests()
+    # brute_force_path = run_brute_force_experiments()
+    # heuristic_path = run_heuristic_initial_tests()
     performance_path = run_heuristic_performance_experiments()
-    quality_path = run_quality_experiments()
-    print(f"Saved brute-force results to {brute_force_path}")
-    print(f"Saved heuristic initial tests to {heuristic_path}")
+    # quality_path = run_quality_experiments()
     print(f"Saved heuristic performance results to {performance_path}")
-    print(f"Saved quality results to {quality_path}")
 
 
 """

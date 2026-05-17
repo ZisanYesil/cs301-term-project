@@ -186,6 +186,8 @@ def plot_heuristic_runtime(
     ax.set_ylabel("Runtime (seconds)", fontsize=11)
     ax.set_title("Heuristic FPTAS Runtime", fontsize=14, pad=12)
     ax.tick_params(axis="both", labelsize=10)
+    if len(sizes) > 6:
+        plt.setp(ax.get_xticklabels(), rotation=35, ha="right")
     ax.grid(True, axis="y", alpha=0.28)
     ax.grid(True, axis="x", alpha=0.12)
     ax.spines["top"].set_visible(False)
@@ -206,14 +208,28 @@ def plot_heuristic_loglog_fit(
 
     The fit is log(runtime) = alpha * log(n) + beta, which corresponds to
     runtime = exp(beta) * n^alpha.
+
+    Rows with ``n <= 0`` are omitted from the fit and from the log-log series
+    because log(n) is undefined at zero.
     """
     rows = []
     with summary_path.open("r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         rows.extend(reader)
 
-    sizes = [int(row["n"]) for row in rows]
-    means = [float(row["mean_runtime_seconds"]) for row in rows]
+    sizes_all = [int(row["n"]) for row in rows]
+    means_all = [float(row["mean_runtime_seconds"]) for row in rows]
+
+    paired = [
+        (n, max(m, 1e-18))
+        for n, m in zip(sizes_all, means_all)
+        if n > 0 and m >= 0
+    ]
+    if len(paired) < 2:
+        raise ValueError("need at least two sizes with n > 0 for log-log fit")
+
+    sizes = [p[0] for p in paired]
+    means = [p[1] for p in paired]
     log_sizes = [math.log(n) for n in sizes]
     log_means = [math.log(value) for value in means]
     alpha, beta = _linear_fit(log_sizes, log_means)
